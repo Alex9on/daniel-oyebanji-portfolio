@@ -1,0 +1,3 @@
+{
+  "rewrites": [{ "source": "/", "destination": "/daniel-oyebanji-portfolio.html" }]
+}

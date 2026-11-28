@@ -1,0 +1,587 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content="Daniel Oyebanji — website builder in Ilorin, Nigeria. Product pages, online shops and company websites for businesses." />
+    <link rel="icon" href="data:," />
+    <title>Daniel Oyebanji — Website Builder</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg: #f4f5f3;
+        --surface: #ffffff;
+        --surface-2: #eceee9;
+        --ink: #141518;
+        --muted: #5b5f66;
+        --line: #dfe1da;
+        --accent: #e8490f;
+        --accent-ink: #ffffff;
+        --intro-bg: #101013;
+        --intro-ink: #f4f3ee;
+        --radius: 14px;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0f1012;
+          --surface: #17181b;
+          --surface-2: #1e1f23;
+          --ink: #f2f1ec;
+          --muted: #a4a7ae;
+          --line: #28292e;
+          --accent: #ff5c26;
+          --accent-ink: #14100c;
+        }
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Archivo", system-ui, -apple-system, sans-serif;
+        font-size: 16px;
+        line-height: 1.55;
+        -webkit-font-smoothing: antialiased;
+      }
+      ::selection { background: var(--accent); color: var(--accent-ink); }
+      a { color: inherit; }
+      .mono { font-family: "IBM Plex Mono", ui-monospace, monospace; }
+
+      /* ---------- Intro curtain ---------- */
+      .intro {
+        position: fixed; inset: 0; z-index: 200;
+        background: var(--intro-bg); color: var(--intro-ink);
+        display: flex; flex-direction: column; align-items: center; justify-content: center;
+        gap: 14px; padding: 24px; text-align: center;
+        transition: transform 0.9s cubic-bezier(0.76, 0, 0.24, 1);
+      }
+      .intro.lift { transform: translateY(-101%); }
+      .intro .mask { overflow: hidden; display: block; }
+      .intro-name {
+        display: block;
+        font-weight: 900; text-transform: uppercase; letter-spacing: -0.01em;
+        font-size: clamp(2.1rem, 8.5vw, 4.6rem); line-height: 1.02;
+        transform: translateY(115%);
+        animation: rise 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.15s forwards;
+      }
+      .intro-role {
+        display: block;
+        font-family: "IBM Plex Mono", monospace; font-size: clamp(0.78rem, 2.6vw, 0.95rem);
+        letter-spacing: 0.22em; text-transform: uppercase; color: var(--accent);
+        transform: translateY(130%);
+        animation: rise 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.45s forwards;
+      }
+      .intro-bar {
+        width: min(280px, 60vw); height: 2px; background: rgba(244, 243, 238, 0.18);
+        margin-top: 14px; overflow: hidden;
+      }
+      .intro-bar i {
+        display: block; height: 100%; width: 100%; background: var(--accent);
+        transform: scaleX(0); transform-origin: left;
+        animation: fill 1.5s cubic-bezier(0.65, 0, 0.35, 1) 0.2s forwards;
+      }
+      @keyframes rise { to { transform: translateY(0); } }
+      @keyframes fill { to { transform: scaleX(1); } }
+
+      /* ---------- Header ---------- */
+      header {
+        position: sticky; top: 0; z-index: 50;
+        background: var(--bg); border-bottom: 1px solid var(--line);
+      }
+      .nav {
+        max-width: 1180px; margin: 0 auto; padding: 0 20px;
+        display: flex; align-items: center; justify-content: space-between; gap: 16px;
+        min-height: 60px;
+      }
+      .brand { font-weight: 800; letter-spacing: -0.01em; text-decoration: none; font-size: 1.02rem; white-space: nowrap; }
+      .brand span { color: var(--accent); }
+      .nav-links { display: flex; gap: 4px; flex-wrap: wrap; justify-content: flex-end; }
+      .nav-links a {
+        text-decoration: none; font-size: 0.92rem; font-weight: 600; color: var(--muted);
+        padding: 10px 12px; border-radius: 8px; min-height: 40px; display: inline-flex; align-items: center;
+      }
+      .nav-links a:hover { color: var(--ink); background: var(--surface-2); }
+
+      .wrap { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
+
+      /* ---------- Hero ---------- */
+      .hero { padding: clamp(48px, 9vw, 104px) 0 clamp(40px, 6vw, 64px); }
+      .kicker {
+        font-family: "IBM Plex Mono", monospace; font-size: 0.8rem; letter-spacing: 0.18em;
+        text-transform: uppercase; color: var(--accent); margin: 0 0 18px;
+        display: flex; align-items: center; gap: 10px;
+      }
+      .kicker::before { content: ""; width: 34px; height: 2px; background: var(--accent); display: inline-block; }
+      h1.hero-name {
+        margin: 0; font-weight: 900; text-transform: uppercase; letter-spacing: -0.015em;
+        font-size: clamp(2.9rem, 10.5vw, 7.2rem); line-height: 0.98;
+      }
+      h1.hero-name .outline {
+        color: transparent;
+        -webkit-text-stroke: 2px var(--ink);
+      }
+      .hero-sub {
+        margin: 26px 0 0; max-width: 620px; font-size: clamp(1.05rem, 2.4vw, 1.3rem);
+        color: var(--muted); line-height: 1.5;
+      }
+      .hero-sub strong { color: var(--ink); font-weight: 700; }
+      .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 34px; }
+      .btn {
+        display: inline-flex; align-items: center; gap: 9px;
+        min-height: 48px; padding: 12px 22px; border-radius: 10px;
+        font-weight: 700; font-size: 0.98rem; text-decoration: none;
+        border: 1px solid var(--ink); transition: transform 0.15s ease, background 0.15s ease, color 0.15s ease;
+      }
+      .btn:hover { transform: translateY(-2px); }
+      .btn-solid { background: var(--ink); color: var(--bg); }
+      .btn-accent { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+      .btn-ghost { background: transparent; color: var(--ink); }
+      .hero-stats {
+        display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px;
+        background: var(--line); border: 1px solid var(--line); border-radius: var(--radius);
+        overflow: hidden; margin-top: clamp(40px, 6vw, 64px);
+      }
+      .stat { background: var(--surface); padding: 20px 22px; }
+      .stat b { display: block; font-size: clamp(1.5rem, 4vw, 2.1rem); font-weight: 800; letter-spacing: -0.02em; line-height: 1.1; }
+      .stat span { color: var(--muted); font-size: 0.9rem; }
+
+      /* ---------- Marquee ---------- */
+      .marquee {
+        border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+        overflow: hidden; padding: 14px 0; margin-top: clamp(40px, 6vw, 64px);
+        background: var(--surface);
+      }
+      .marquee-track {
+        display: flex; gap: 0; width: max-content;
+        animation: scroll 30s linear infinite;
+      }
+      .marquee-track span {
+        font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; font-size: 0.95rem;
+        padding: 0 18px; white-space: nowrap; display: inline-flex; align-items: center; gap: 36px;
+      }
+      .marquee-track span::after { content: ""; width: 8px; height: 8px; background: var(--accent); border-radius: 50%; flex: none; }
+      @keyframes scroll { to { transform: translateX(-50%); } }
+
+      /* ---------- Sections ---------- */
+      section { padding: clamp(52px, 8vw, 88px) 0 0; }
+      .sec-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 26px; }
+      h2 { margin: 0; font-size: clamp(1.8rem, 4.6vw, 2.7rem); font-weight: 800; letter-spacing: -0.02em; line-height: 1.08; }
+      .sec-note { color: var(--muted); max-width: 460px; margin: 0; font-size: 0.98rem; }
+
+      /* ---------- Filters ---------- */
+      .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 26px; }
+      .chip {
+        font-family: inherit; font-size: 0.9rem; font-weight: 600; cursor: pointer;
+        min-height: 40px; padding: 9px 16px; border-radius: 999px;
+        border: 1px solid var(--line); background: var(--surface); color: var(--muted);
+        transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+      }
+      .chip:hover { border-color: var(--ink); color: var(--ink); }
+      .chip[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+
+      /* ---------- Work grid ---------- */
+      .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+      .card {
+        position: relative; background: var(--surface); border: 1px solid var(--line);
+        border-radius: var(--radius); padding: 26px;
+        display: flex; flex-direction: column; gap: 12px; min-height: 218px;
+        transition: border-color 0.18s ease, transform 0.18s ease;
+      }
+      .card:hover { border-color: var(--accent); transform: translateY(-3px); }
+      .card.featured { grid-column: span 2; min-height: 250px; background: var(--ink); color: var(--bg); border-color: var(--ink); }
+      .card.featured .card-desc { color: color-mix(in srgb, var(--bg) 72%, transparent); }
+      .card.featured .card-domain { color: color-mix(in srgb, var(--bg) 60%, transparent); }
+      .card-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+      .card-idx { font-family: "IBM Plex Mono", monospace; font-size: 0.85rem; color: var(--accent); font-weight: 500; }
+      .tag {
+        font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+        border: 1px solid currentColor; border-radius: 999px; padding: 4px 10px; opacity: 0.75; white-space: nowrap;
+      }
+      .card h3 { margin: 2px 0 0; font-size: clamp(1.35rem, 3vw, 1.7rem); font-weight: 800; letter-spacing: -0.015em; line-height: 1.15; }
+      .card.featured h3 { font-size: clamp(1.7rem, 4.4vw, 2.4rem); }
+      .card-desc { margin: 0; color: var(--muted); font-size: 0.98rem; max-width: 56ch; }
+      .card-foot { margin-top: auto; padding-top: 10px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+      .card-domain { font-family: "IBM Plex Mono", monospace; font-size: 0.78rem; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .visit {
+        font-weight: 700; font-size: 0.92rem; text-decoration: none; white-space: nowrap;
+        display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 6px 2px;
+      }
+      .visit .arr { transition: transform 0.18s ease; display: inline-block; }
+      .card:hover .visit .arr { transform: translate(3px, -3px); }
+      .visit::after { content: ""; position: absolute; inset: 0; border-radius: var(--radius); }
+      .card.hide { display: none; }
+
+      /* ---------- Services ---------- */
+      .services { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+      .svc {
+        background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+        padding: 28px 26px; display: flex; flex-direction: column; gap: 14px;
+      }
+      .svc.pop { border-color: var(--ink); border-width: 2px; }
+      .svc-price { font-size: 2.5rem; font-weight: 900; letter-spacing: -0.03em; line-height: 1; }
+      .svc-price small { font-size: 0.85rem; font-weight: 600; color: var(--muted); letter-spacing: 0; }
+      .svc h3 { margin: 0; font-size: 1.18rem; font-weight: 800; letter-spacing: -0.01em; line-height: 1.25; }
+      .svc ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 9px; color: var(--muted); font-size: 0.95rem; }
+      .svc li { padding-left: 20px; position: relative; }
+      .svc li::before { content: ""; position: absolute; left: 0; top: 0.52em; width: 9px; height: 2px; background: var(--accent); }
+      .svc .btn { margin-top: auto; justify-content: center; }
+
+      /* ---------- About ---------- */
+      .about-grid { display: grid; grid-template-columns: 1.25fr 1fr; gap: 18px; }
+      .about-main, .about-side {
+        background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 28px 26px;
+      }
+      .about-main p { margin: 0 0 14px; font-size: 1.05rem; }
+      .about-main p:last-child { margin-bottom: 0; }
+      .about-side h3 { margin: 0 0 14px; font-size: 0.8rem; letter-spacing: 0.16em; text-transform: uppercase; font-family: "IBM Plex Mono", monospace; font-weight: 500; color: var(--accent); }
+      .about-side ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 0; }
+      .about-side li { padding: 11px 0; border-bottom: 1px solid var(--line); font-weight: 600; display: flex; justify-content: space-between; gap: 12px; }
+      .about-side li:last-child { border-bottom: none; }
+      .about-side li span { color: var(--muted); font-weight: 500; text-align: right; }
+
+      /* ---------- Contact ---------- */
+      .contact-band {
+        margin-top: clamp(52px, 8vw, 88px);
+        background: var(--ink); color: var(--bg);
+        border-radius: calc(var(--radius) + 6px);
+        padding: clamp(34px, 6vw, 60px);
+      }
+      .contact-band h2 { font-size: clamp(2rem, 6vw, 3.4rem); text-transform: uppercase; letter-spacing: -0.01em; }
+      .contact-band p { color: color-mix(in srgb, var(--bg) 70%, transparent); max-width: 520px; margin: 14px 0 0; font-size: 1.05rem; }
+      .contact-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 32px; }
+      .contact-link {
+        display: flex; flex-direction: column; gap: 3px; text-decoration: none;
+        border: 1px solid color-mix(in srgb, var(--bg) 28%, transparent); border-radius: 12px;
+        padding: 16px 18px; min-height: 76px; justify-content: center;
+        transition: background 0.15s ease, border-color 0.15s ease;
+      }
+      .contact-link:hover { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+      .contact-link b { font-size: 1rem; font-weight: 800; }
+      .contact-link span { font-size: 0.83rem; opacity: 0.75; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+      footer {
+        padding: 30px 0 42px; margin-top: 44px; border-top: 1px solid var(--line);
+        display: flex; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+        color: var(--muted); font-size: 0.88rem;
+      }
+
+      /* ---------- Responsive ---------- */
+      @media (max-width: 900px) {
+        .services { grid-template-columns: 1fr; }
+        .about-grid { grid-template-columns: 1fr; }
+        .contact-grid { grid-template-columns: repeat(2, 1fr); }
+      }
+      @media (max-width: 640px) {
+        .grid { grid-template-columns: 1fr; }
+        .card.featured { grid-column: span 1; }
+        .hero-stats { grid-template-columns: 1fr; }
+        .stat { padding: 16px 20px; }
+        .contact-grid { grid-template-columns: 1fr; }
+        .nav-links a { padding: 10px 8px; font-size: 0.88rem; }
+        h1.hero-name .outline { -webkit-text-stroke-width: 1.4px; }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        .intro { display: none; }
+        .intro-name, .intro-role, .intro-bar i { animation: none; transform: none; }
+        .marquee-track { animation: none; }
+        .rv { opacity: 1; transform: none; transition: none; }
+        .card, .btn, .visit .arr { transition: none; }
+      }
+    </style>
+    <noscript><style>.intro { display: none; } .rv { opacity: 1; transform: none; }</style></noscript>
+  </head>
+  <body>
+
+    <!-- Intro curtain -->
+    <div class="intro" id="intro" aria-hidden="true">
+      <span class="mask"><span class="intro-name">Daniel<br />Oyebanji</span></span>
+      <span class="mask"><span class="intro-role">Website Builder</span></span>
+      <div class="intro-bar"><i></i></div>
+    </div>
+
+    <header>
+      <nav class="nav" aria-label="Main">
+        <a class="brand" href="#top">Daniel Oyebanji<span>.</span></a>
+        <div class="nav-links">
+          <a href="#work">Work</a>
+          <a href="#services">Services</a>
+          <a href="#about">About</a>
+          <a href="#contact">Contact</a>
+        </div>
+      </nav>
+    </header>
+
+    <main id="top">
+      <!-- Hero -->
+      <div class="wrap hero">
+        <p class="kicker">Website Builder — Ilorin, Nigeria</p>
+        <h1 class="hero-name">Daniel<br /><span class="outline">Oyebanji</span></h1>
+        <p class="hero-sub">I build <strong>websites for businesses</strong> — product pages, online shops with working baskets, and full company websites. Clean, flat, modern design that looks like a real designer made it, and works properly on phone, tablet and desktop.</p>
+        <div class="hero-cta">
+          <a class="btn btn-accent" href="#work">See my work</a>
+          <a class="btn btn-ghost" href="https://wa.me/2348021164347?text=Hi%20Daniel%2C%20I%27d%20like%20a%20website%20for%20my%20business." target="_blank" rel="noopener">Start a project on WhatsApp</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat"><b>10</b><span>live projects you can visit right now</span></div>
+          <div class="stat"><b>From $39</b><span>clear, fixed starting prices</span></div>
+          <div class="stat"><b>Ilorin, NG</b><span>working with clients anywhere</span></div>
+        </div>
+      </div>
+
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee-track" id="marqueeTrack">
+          <span>Product Pages</span><span>Online Shops</span><span>Company Websites</span><span>Motion Intros</span><span>Dashboards</span><span>WhatsApp Ordering</span>
+        </div>
+      </div>
+
+      <!-- Work -->
+      <section id="work" class="wrap">
+        <div class="sec-head">
+          <h2>Selected work</h2>
+          <p class="sec-note">Every project below is live. Tap any card to visit the real site.</p>
+        </div>
+        <div class="filters" role="group" aria-label="Filter projects">
+          <button class="chip" type="button" data-filter="all" aria-pressed="true">All work</button>
+          <button class="chip" type="button" data-filter="shops" aria-pressed="false">Shops &amp; product pages</button>
+          <button class="chip" type="button" data-filter="business" aria-pressed="false">Business websites</button>
+          <button class="chip" type="button" data-filter="concepts" aria-pressed="false">Concepts &amp; demos</button>
+        </div>
+        <div class="grid" id="workGrid">
+          <article class="card featured" data-cat="shops">
+            <div class="card-top"><span class="card-idx">01</span><span class="tag">Online Shop</span></div>
+            <h3>Classic Steps Shoe Store</h3>
+            <p class="card-desc">A classic shoe store with an animated intro splash, an auto-playing hero, frosted-glass frames, category filters, quick view and a working shopping bag — fully responsive on phone, tablet and desktop.</p>
+            <div class="card-foot">
+              <span class="card-domain">classic-steps-shoe-store.vercel.app</span>
+              <a class="visit" href="https://classic-steps-shoe-store.vercel.app" target="_blank" rel="noopener">Visit site <span class="arr">↗</span></a>
+            </div>
+          </article>
+
+          <article class="card" data-cat="shops">
+            <div class="card-top"><span class="card-idx">02</span><span class="tag">Product Page</span></div>
+            <h3>The Haven Modular Sofa</h3>
+            <p class="card-desc">A polished product page for a modular sofa — gallery, configuration options and pricing laid out to sell, on desktop and mobile.</p>
+            <div class="card-foot">
+              <span class="card-domain">sofa-product-page.vercel.app</span>
+              <a class="visit" href="https://sofa-product-page.vercel.app" target="_blank" rel="noopener">Visit site <span class="arr">↗</span></a>
+            </div>
+          </article>
+
+          <article class="card" data-cat="business">
+            <div class="card-top"><span class="card-idx">03</span><span class="tag">Company Website</span></div>
+            <h3>Powerhouse Casting</h3>
+            <p class="card-desc">A bold, image-led company website with a strong front page and clear routes for clients to get in touch.</p>
+            <div class="card-foot">
+              <span class="card-domain">powerhouse-casting-website.vercel.app</span>
+              <a class="visit" href="https://powerhouse-casting-website.vercel.app" target="_blank" rel="noopener">Visit site <span class="arr">↗</span></a>
+            </div>
+          </article>
+
+          <article class="card" data-cat="shops">
+            <div class="card-top"><span class="card-idx">04</span><span class="tag">Online Shop</span></div>
+            <h3>Sunrise Corner Store</h3>
+            <p class="card-desc">A small shop website with product listings and a working basket, so customers can build an order before they buy.</p>
+            <div class="card-foot">
+              <span class="card-domain">small-shop-website-omega.vercel.app</span>
+              <a class="visit" href="https://small-shop-website-omega.vercel.app" target="_blank" rel="noopener">Visit site <span class="arr">↗</span></a>
+            </div>
+          </article>
+
+          <article class="card" data-cat="business">
+            <div class="card-top"><span class="card-idx">05</span><span class="tag">Food Business</span></div>
+            <h3>Tasty Bites</h3>
+            <p class="card-desc">A website for a small-chops food business in Lagos — menu up front, made to turn visitors into orders.</p>
+            <div class="card-foot">
+              <span class="card-domain">tasty-bites-rosy-eight.vercel.app</span>
+              <a class="visit" href="https://tasty-bites-rosy-eight.vercel.app" target="_blank" rel="noopener">Visit site <span class="arr">↗</span></a>
+            </div>
+          </article>
+
+          <article class="card" data-cat="concepts">
+            <div class="card-top"><span class="card-idx">06</span><span class="tag">Dashboard</span></div>
+            <h3>SaaS CRM Dashboard</h3>
+            <p class="card-desc">A classic CRM dashboard interface — customers, sales and reporting in a clean admin layout.</p>
+            <div class="card-foot">
+              <span class="card-domain">saas-crm-dashboard-demo.vercel.app</span>
+              <a class="visit" href="https://saas-crm-dashboard-demo.vercel.app" target="_blank" rel="noopener">Visit site <span class="arr">↗</span></a>
+            </div>
+          </article>
+
+          <article class="card" data-cat="concepts">
+            <div class="card-top"><span class="card-idx">07</span><span class="tag">Motion Demo</span></div>
+            <h3>Motion Intro Demo</h3>
+            <p class="card-desc">The animated opening I add to websites — the name rises, then the screen lifts like a curtain. The same intro plays when this page loads.</p>
+            <div class="card-foot">
+              <span class="card-domain">motion-intro-demo.vercel.app</span>
+              <a class="visit" href="https://motion-intro-demo.vercel.app" target="_blank" rel="noopener">Visit site <span class="arr">↗</span></a>
+            </div>
+          </article>
+
+          <article class="card" data-cat="business">
+            <div class="card-top"><span class="card-idx">08</span><span class="tag">Service Website</span></div>
+            <h3>Laundry Website</h3>
+            <p class="card-desc">A laundry service site with per-item pricing, express options, a live order summary and checkout straight to WhatsApp.</p>
+            <div class="card-foot">
+              <span class="card-domain">laundry-website-theta.vercel.app</span>
+              <a class="visit" href="https://laundry-website-theta.vercel.app" target="_blank" rel="noopener">Visit site <span class="arr">↗</span></a>
+            </div>
+          </article>
+
+          <article class="card" data-cat="shops">
+            <div class="card-top"><span class="card-idx">09</span><span class="tag">Online Shop</span></div>
+            <h3>Mhidey Maison</h3>
+            <p class="card-desc">A rich, atmospheric perfume boutique — product gallery with prices and one-tap WhatsApp ordering on every fragrance.</p>
+            <div class="card-foot">
+              <span class="card-domain">mhidey-maison-perfume-website.vercel.app</span>
+              <a class="visit" href="https://mhidey-maison-perfume-website.vercel.app" target="_blank" rel="noopener">Visit site <span class="arr">↗</span></a>
+            </div>
+          </article>
+
+          <article class="card" data-cat="concepts">
+            <div class="card-top"><span class="card-idx">10</span><span class="tag">Concept Site</span></div>
+            <h3>NOX Concept Site</h3>
+            <p class="card-desc">A concept website designed for NOX, an AI-powered on-chain intelligence project — built as my entry to their community campaign.</p>
+            <div class="card-foot">
+              <span class="card-domain">nox-website-alpha.vercel.app</span>
+              <a class="visit" href="https://nox-website-alpha.vercel.app" target="_blank" rel="noopener">Visit site <span class="arr">↗</span></a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Services -->
+      <section id="services" class="wrap">
+        <div class="sec-head">
+          <h2>Services &amp; prices</h2>
+          <p class="sec-note">Fixed starting prices, no surprises. Message me on WhatsApp and we agree the details before any work starts.</p>
+        </div>
+        <div class="services">
+          <div class="svc">
+            <div class="svc-price">$49</div>
+            <h3>Small Business Website</h3>
+            <ul>
+              <li>Home, about, services and contact pages</li>
+              <li>Clean, modern design that fits your brand</li>
+              <li>Works on phone, tablet and desktop</li>
+              <li>WhatsApp and call buttons built in</li>
+            </ul>
+            <a class="btn btn-ghost" href="https://wa.me/2348021164347?text=Hi%20Daniel%2C%20I%27m%20interested%20in%20the%20Small%20Business%20Website%20(%2449)." target="_blank" rel="noopener">Start with this</a>
+          </div>
+          <div class="svc pop">
+            <div class="svc-price">$79</div>
+            <h3>Small Shop Website with Basket</h3>
+            <ul>
+              <li>Product listings with photos and prices</li>
+              <li>Working basket with a live order total</li>
+              <li>Customers order through WhatsApp</li>
+              <li>Built for selling on mobile first</li>
+            </ul>
+            <a class="btn btn-solid" href="https://wa.me/2348021164347?text=Hi%20Daniel%2C%20I%27m%20interested%20in%20the%20Small%20Shop%20Website%20with%20Basket%20(%2479)." target="_blank" rel="noopener">Start with this</a>
+          </div>
+          <div class="svc">
+            <div class="svc-price">$39</div>
+            <h3>Website Refresh / Motion Intro</h3>
+            <ul>
+              <li>Animated intro — name rise, curtain lift</li>
+              <li>A cleaner, flatter look for your current site</li>
+              <li>Mobile-friendly fixes throughout</li>
+              <li>Same intro style as this page</li>
+            </ul>
+            <a class="btn btn-ghost" href="https://wa.me/2348021164347?text=Hi%20Daniel%2C%20I%27m%20interested%20in%20the%20Website%20Refresh%20%2F%20Motion%20Intro%20(%2439)." target="_blank" rel="noopener">Start with this</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- About -->
+      <section id="about" class="wrap">
+        <div class="sec-head">
+          <h2>About me</h2>
+        </div>
+        <div class="about-grid">
+          <div class="about-main">
+            <p>I'm Daniel Oyebanji, a website builder based in Ilorin, Kwara State, Nigeria. I build websites for businesses — from a single product page that sells one thing well, to online shops with working baskets, to full multi-page company websites.</p>
+            <p>My style is clean and flat, with proper motion where it counts — like the curtain intro on this page — and no clutter getting between your customers and the buy button. Every site I ship is checked on phone, tablet and desktop before it goes live.</p>
+          </div>
+          <div class="about-side">
+            <h3>How I build</h3>
+            <ul>
+              <li>Design <span>Clean &amp; flat</span></li>
+              <li>Layout <span>Mobile-first</span></li>
+              <li>Motion <span>Intro animations</span></li>
+              <li>Ordering <span>WhatsApp-ready</span></li>
+              <li>Based in <span>Ilorin, Nigeria</span></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contact -->
+      <div class="wrap">
+        <div class="contact-band" id="contact">
+          <h2>Let's build yours</h2>
+          <p>Tell me about your business and what you want your website to do. I reply fastest on WhatsApp.</p>
+          <div class="contact-grid">
+            <a class="contact-link" href="https://wa.me/2348021164347?text=Hi%20Daniel%2C%20I%27d%20like%20a%20website%20for%20my%20business." target="_blank" rel="noopener"><b>WhatsApp</b><span>0802 116 4347</span></a>
+            <a class="contact-link" href="mailto:oyebanjidaniel37@gmail.com"><b>Email</b><span>oyebanjidaniel37@gmail.com</span></a>
+            <a class="contact-link" href="https://contra.com/daniel_oyebanji_oepph7i2/" target="_blank" rel="noopener"><b>Contra</b><span>Hire me on Contra</span></a>
+            <a class="contact-link" href="https://www.linkedin.com/in/daniel-oyebanji-8310aa3b2" target="_blank" rel="noopener"><b>LinkedIn</b><span>daniel-oyebanji</span></a>
+            <a class="contact-link" href="https://x.com/OYEs0006" target="_blank" rel="noopener"><b>X (Twitter)</b><span>@OYEs0006</span></a>
+            <a class="contact-link" href="https://t.me/OYEs006" target="_blank" rel="noopener"><b>Telegram</b><span>@OYEs006</span></a>
+          </div>
+        </div>
+        <footer>
+          <span>© <span id="year">2026</span> Daniel Oyebanji — Website Builder</span>
+          <span>Ilorin, Kwara State, Nigeria</span>
+        </footer>
+      </div>
+    </main>
+
+    <script>
+      (function () {
+        var intro = document.getElementById('intro');
+        var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        function finishIntro() {
+          if (intro && intro.parentNode) intro.parentNode.removeChild(intro);
+        }
+        if (reduced) {
+          finishIntro();
+        } else if (intro) {
+          setTimeout(function () { intro.classList.add('lift'); }, 1900);
+          setTimeout(finishIntro, 2900);
+          intro.addEventListener('click', function () {
+            intro.classList.add('lift');
+            setTimeout(finishIntro, 950);
+          });
+        }
+
+        // Duplicate marquee content for a seamless loop
+        var track = document.getElementById('marqueeTrack');
+        if (track) track.innerHTML += track.innerHTML;
+
+        // Work filters
+        var chips = document.querySelectorAll('.chip');
+        var cards = document.querySelectorAll('#workGrid .card');
+        chips.forEach(function (chip) {
+          chip.addEventListener('click', function () {
+            chips.forEach(function (c) { c.setAttribute('aria-pressed', 'false'); });
+            chip.setAttribute('aria-pressed', 'true');
+            var f = chip.getAttribute('data-filter');
+            cards.forEach(function (card) {
+              var show = f === 'all' || card.getAttribute('data-cat') === f;
+              card.classList.toggle('hide', !show);
+            });
+          });
+        });
+
+        document.getElementById('year').textContent = new Date().getFullYear();
+      })();
+    </script>
+  </body>
+</html>
